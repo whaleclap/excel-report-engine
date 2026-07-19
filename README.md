@@ -1,7 +1,9 @@
-# excel-report-engine
+﻿# excel-report-engine
+
+[![tests](https://github.com/whaleclap/excel-report-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/whaleclap/excel-report-engine/actions)
 
 Turns a messy raw sales/transactions CSV into a polished, multi-sheet Excel
-workbook — cleaned data, KPIs, native Excel charts, pivot-style breakdowns,
+workbook â€” cleaned data, KPIs, native Excel charts, pivot-style breakdowns,
 and a full audit trail of every data problem found and fixed.
 
 Built as a reusable, config-driven tool: point it at any CSV, describe the
@@ -11,7 +13,7 @@ columns in a small JSON config, get a client-ready report.
 
 | Sheet | Contents |
 |---|---|
-| **Executive Summary** | Total revenue, orders, AOV, best month, MoM growth — formatted KPI cells with conditional formatting, top-products data bars, a native column chart (monthly revenue) and pie chart (region share) |
+| **Executive Summary** | Total revenue, orders, AOV, best month, MoM growth â€” formatted KPI cells with conditional formatting, top-products data bars, a native column chart (monthly revenue) and pie chart (region share) |
 | **Clean Data** | The deduped/normalized dataset as a proper Excel table (filterable, frozen header) |
 | **By Month / By Region / By Product** | Pivot-style breakdowns: orders, units, revenue, AOV, with revenue data bars |
 | **Data Quality** | Issue-type counts plus a row-by-row log: what was wrong, where, and what the engine did about it |
@@ -39,12 +41,12 @@ exactly these commands. All sample data is synthetic.
 
 ## What the Data Quality sheet catches
 
-- **Exact duplicate rows** — dropped, first occurrence kept, source row logged
-- **Dates in three formats** (`2025-03-14`, `03/14/2025`, `14-Mar-2025`) — normalized to real Excel dates; unparseable dates drop the row
-- **Currency strings** (`"$1,234.56"`, `"USD 99.95"`, `"(45.00)"`) — parsed to numbers
-- **Stray whitespace** and inconsistent casing (`" north "` → `North`) — trimmed and canonicalized
-- **Missing values** — missing region becomes `Unknown`; missing date/price drops the row (logged either way)
-- **Impossible values** — negative quantities, absurd prices outside the configured plausible range — dropped and logged
+- **Exact duplicate rows** â€” dropped, first occurrence kept, source row logged
+- **Dates in three formats** (`2025-03-14`, `03/14/2025`, `14-Mar-2025`) â€” normalized to real Excel dates; unparseable dates drop the row
+- **Currency strings** (`"$1,234.56"`, `"USD 99.95"`, `"(45.00)"`) â€” parsed to numbers
+- **Stray whitespace** and inconsistent casing (`" north "` â†’ `North`) â€” trimmed and canonicalized
+- **Missing values** â€” missing region becomes `Unknown`; missing date/price drops the row (logged either way)
+- **Impossible values** â€” negative quantities, absurd prices outside the configured plausible range â€” dropped and logged
 
 Every action lands in the log with the CSV row number, the original value, and
 what was done, so nothing is silently "fixed".
@@ -52,7 +54,7 @@ what was done, so nothing is silently "fixed".
 ## Configuration
 
 `report_config.json` maps your CSV's headers to the fields the engine needs,
-and sets validation ranges — no code changes to point it at a new export:
+and sets validation ranges â€” no code changes to point it at a new export:
 
 ```json
 {
@@ -68,7 +70,7 @@ and sets validation ranges — no code changes to point it at a new export:
 
 `vba_migration/` contains a realistic legacy macro (`legacy_report.bas`), its
 clean Python equivalent (`migrated.py`), and `MIGRATION_NOTES.md` with a
-construct-by-construct mapping — a worked example of moving old Excel
+construct-by-construct mapping â€” a worked example of moving old Excel
 automation to headless, testable, server-friendly Python.
 
 ## Screenshots
@@ -92,4 +94,5 @@ demo_output/            the generated demo workbook
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT â€” see [LICENSE](LICENSE).
+
