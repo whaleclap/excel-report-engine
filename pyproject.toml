@@ -1,0 +1,14 @@
+[project]
+name = "excel-report-engine"
+version = "1.0.0"
+description = "Turn messy sales CSVs into polished multi-sheet Excel reports"
+authors = [{ name = "Justin Finley" }]
+requires-python = ">=3.10"
+dependencies = ["xlsxwriter>=3.2", "openpyxl>=3.1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

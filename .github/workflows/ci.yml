@@ -1,0 +1,22 @@
+name: tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: pip install xlsxwriter openpyxl pytest
+      - name: Run test suite
+        run: python -m pytest -q
+      - name: Full pipeline verification
+        run: |
+          python generate_sample.py
+          python -m report_engine data/sample_sales_messy.csv --config report_config.json --out demo_output/sales_report.xlsx
+          python verify_output.py

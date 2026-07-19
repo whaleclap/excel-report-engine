@@ -1,0 +1,17 @@
+{
+    "column_map": {
+        "order_id": "Order ID",
+        "order_date": "Date",
+        "region": "Region",
+        "product": "Product",
+        "quantity": "Qty",
+        "unit_price": "Unit Price"
+    },
+    "date_formats": ["%Y-%m-%d", "%m/%d/%Y", "%d-%b-%Y"],
+    "canonical_regions": ["North", "South", "East", "West"],
+    "quantity_range": [1, 500],
+    "unit_price_range": [0.01, 10000.0],
+    "top_n": 5,
+    "currency_format": "$#,##0.00",
+    "report_title": "Sales Performance Report"
+}

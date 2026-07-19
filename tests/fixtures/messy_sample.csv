@@ -1,0 +1,11 @@
+Order ID,Date,Region,Product,Qty,Unit Price
+SO-1,2025-03-14,North,Acme Widget,2,"$1,234.56"
+SO-2,03/15/2025,south ,Turbo Gasket,1,12.50
+SO-3,16-Mar-2025,EAST,  Hyperflux Coil,3,"$149.00"
+SO-4,2025-03-17,West,Mono Bracket,4,8.75
+SO-4,2025-03-17,West,Mono Bracket,4,8.75
+SO-5,not a date,North,Delta Valve,1,41.00
+SO-6,2025-03-18,,Nano Sprocket,2,5.99
+SO-7,2025-03-19,South,Omega Spindle,-3,220.00
+SO-8,2025-03-20,East,Vertex Manifold,1,"$999,999.00"
+SO-9,2025-03-21,West,Quantum Bearing,2,
